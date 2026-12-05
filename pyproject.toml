@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==68.0.0", "wheel==0.41.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-bond-engine"
+version = "1.0.0"
+description = "Deterministic high-precision bond pricing, cash-flow scheduling, and price elasticity of demand engine."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy==2.4.6",
+    "pydantic==2.13.4",
+    "fastapi==0.141.1",
+    "uvicorn==0.52.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.0",
+    "httpx==0.27.2",
+]
+
+[project.scripts]
+yubi-bond-eval = "yubi_bond_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"

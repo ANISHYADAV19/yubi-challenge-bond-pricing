@@ -1,0 +1,152 @@
+{
+  "settlement_date": "2026-07-15",
+  "benchmark_curve": {
+    "curve_id": "IN_SOVEREIGN_ZERO",
+    "interpolation": "LOG_LINEAR_DF",
+    "compounding": "CONTINUOUS",
+    "points": [
+      {"tenor_years": 0.25, "rate": 0.0645},
+      {"tenor_years": 0.50, "rate": 0.0655},
+      {"tenor_years": 1.00, "rate": 0.0668},
+      {"tenor_years": 2.00, "rate": 0.0682},
+      {"tenor_years": 5.00, "rate": 0.0704},
+      {"tenor_years": 10.00, "rate": 0.0718},
+      {"tenor_years": 20.00, "rate": 0.0725}
+    ]
+  },
+  "bonds": [
+    {
+      "bond": {
+        "bond_id": "IN-GSEC-718-2033",
+        "face_value": "100",
+        "coupon_rate": "0.0718",
+        "issue_date": "2023-08-14",
+        "maturity_date": "2033-08-14",
+        "frequency": "SEMI_ANNUAL",
+        "day_count": "ACT/ACT_ICMA",
+        "business_day_convention": "MODIFIED_FOLLOWING",
+        "calendar": "IN_FIMMDA",
+        "ex_dividend_days": 15
+      },
+      "ytm": "0.0705"
+    },
+    {
+      "bond": {
+        "bond_id": "CORP-STEPUP-STUB-2030",
+        "face_value": "1000",
+        "coupon_rate": "0.0810",
+        "issue_date": "2025-02-01",
+        "first_coupon_date": "2025-06-15",
+        "maturity_date": "2030-06-15",
+        "frequency": "SEMI_ANNUAL",
+        "day_count": "30/360_US",
+        "business_day_convention": "FOLLOWING",
+        "calendar": "WEEKEND",
+        "coupon_schedule": [
+          {"effective_date": "2025-02-01", "annual_rate": "0.0810"},
+          {"effective_date": "2027-06-15", "annual_rate": "0.0865"}
+        ]
+      },
+      "ytm": "0.0835"
+    },
+    {
+      "bond": {
+        "bond_id": "INFRA-AMORT-NCD-2031",
+        "face_value": "100000",
+        "coupon_rate": "0.0925",
+        "issue_date": "2025-01-15",
+        "maturity_date": "2031-01-15",
+        "frequency": "QUARTERLY",
+        "day_count": "ACT/365F",
+        "business_day_convention": "MODIFIED_FOLLOWING",
+        "calendar": "IN_FIMMDA",
+        "amortization_schedule": [
+          {"payment_date": "2028-01-15", "principal_fraction": "0.25"},
+          {"payment_date": "2029-01-15", "principal_fraction": "0.25"},
+          {"payment_date": "2030-01-15", "principal_fraction": "0.25"}
+        ]
+      },
+      "ytm": "0.0910"
+    },
+    {
+      "bond": {
+        "bond_id": "FRN-CAPFLOOR-2029",
+        "face_value": "1000",
+        "coupon_rate": "0.00",
+        "issue_date": "2025-03-31",
+        "maturity_date": "2029-03-31",
+        "frequency": "QUARTERLY",
+        "day_count": "ACT/360",
+        "business_day_convention": "MODIFIED_FOLLOWING",
+        "accrual_adjusted": true,
+        "end_of_month": true,
+        "floating_spec": {
+          "index_rate": "0.0640",
+          "spread_bps": "185",
+          "multiplier": "1.0",
+          "floor_rate": "0.0750",
+          "cap_rate": "0.0950"
+        }
+      },
+      "ytm": "0.0815"
+    },
+    {
+      "bond": {
+        "bond_id": "PSU-CALLABLE-2034",
+        "face_value": "100",
+        "coupon_rate": "0.0790",
+        "issue_date": "2024-05-10",
+        "maturity_date": "2034-05-10",
+        "frequency": "ANNUAL",
+        "day_count": "ACT/ACT_ISDA",
+        "business_day_convention": "MODIFIED_FOLLOWING",
+        "call_schedule": [
+          {"exercise_date": "2029-05-10", "price_pct": "101.00"},
+          {"exercise_date": "2031-05-10", "price_pct": "100.50"}
+        ]
+      },
+      "clean_price_pct": "102.25"
+    },
+    {
+      "bond": {
+        "bond_id": "ZERO-STRIP-2032",
+        "face_value": "1000",
+        "coupon_rate": "0.0",
+        "issue_date": "2024-01-15",
+        "maturity_date": "2032-01-15",
+        "frequency": "ZERO",
+        "day_count": "ACT/365F"
+      },
+      "ytm": "0.0710"
+    }
+  ],
+  "elasticity_scenarios": [
+    {
+      "bond_id": "IN-GSEC-718-2033",
+      "eval_ytm": 0.0705,
+      "demand_spec": {
+        "model_type": "LOGISTIC",
+        "reference_price": 100.5,
+        "target_supply": 500.0,
+        "max_demand": 1200.0,
+        "alpha": -0.2,
+        "beta": 0.85
+      }
+    },
+    {
+      "bond_id": "CORP-STEPUP-STUB-2030",
+      "eval_ytm": 0.0835,
+      "demand_spec": {
+        "model_type": "EMPIRICAL_BOOK",
+        "reference_price": 100.0,
+        "target_supply": 300.0,
+        "bids": [
+          {"bidder_id": "INSURER-A", "limit_yield": 0.0810, "quantity": 120.0},
+          {"bidder_id": "MF-B", "limit_yield": 0.0825, "quantity": 140.0},
+          {"bidder_id": "BANK-C", "limit_yield": 0.0840, "quantity": 160.0},
+          {"bidder_id": "TREASURY-D", "limit_yield": 0.0860, "quantity": 180.0}
+        ]
+      }
+    }
+  ]
+}
